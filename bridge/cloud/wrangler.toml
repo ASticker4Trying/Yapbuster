@@ -1,0 +1,45 @@
+# Yapbuster bridge — Cloudflare Worker settings.
+# This file tells Cloudflare how to build and run the bridge.
+# You normally only touch the KV section at the bottom, once.
+
+# The name of your Worker. It becomes part of your web address,
+# like yapbuster-bridge.your-account.workers.dev
+name = "yapbuster-bridge"
+
+# The main script file.
+main = "worker.js"
+
+# How recent the Workers features we rely on are. Leave this alone.
+compatibility_date = "2025-06-01"
+
+# The web version's files (the page you open in a browser) live in
+# the public folder next to this file. The Worker runs first on
+# every request so it can answer the data routes and show the
+# "setup not finished" page when a secret is missing; anything
+# else is handed to these files.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Optional but recommended: a KV namespace is where the bridge
+# keeps its day-long memory of answers (which services carry a
+# title, the Popular lists), so it does not have to re-check its
+# sources on every question.
+#
+# How to fill this in:
+# 1. In the Cloudflare dashboard, open Storage and Databases,
+#    then KV, and create a namespace (any name, for example
+#    yapbuster-cache).
+# 2. Copy the ID Cloudflare gives that namespace.
+# 3. Replace the words REPLACE_WITH_YOUR_KV_NAMESPACE_ID below
+#    with that ID. Cloudflare fills these in for you if you create
+#    the namespace from the Worker's Settings page instead — then
+#    this whole block can be deleted, because the dashboard
+#    binding does the same job.
+# 4. If you skip KV entirely, delete this block too: the bridge
+#    still works, it just re-checks more often.
+[[kv_namespaces]]
+binding = "AD_CACHE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_YOUR_KV_PREVIEW_ID"

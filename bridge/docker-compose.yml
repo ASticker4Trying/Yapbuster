@@ -1,0 +1,9 @@
+services:
+  yapbuster-bridge:
+    build: .
+    env_file: .env
+    ports:
+      - "${PORT:-5032}:${PORT:-5032}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

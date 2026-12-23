@@ -1,0 +1,41 @@
+workflows:
+  build-yapbuster-ipa:
+    name: Build Yapbuster IPA (unsigned)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          brew install xcodegen
+      - name: Generate the Xcode project
+        script: |
+          xcodegen generate
+      - name: Build the app (unsigned)
+        script: |
+          xcodebuild \
+            -project ADScout.xcodeproj \
+            -scheme ADScout \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$PWD/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+      - name: Package the IPA
+        script: |
+          APP_PATH="DerivedData/Build/Products/Release-iphoneos/Yapbuster.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Built app not found at $APP_PATH"
+            find DerivedData -name "*.app" -maxdepth 6
+            exit 1
+          fi
+          rm -rf Payload Yapbuster.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry Yapbuster.ipa Payload
+          ls -lh Yapbuster.ipa
+    artifacts:
+      - Yapbuster.ipa

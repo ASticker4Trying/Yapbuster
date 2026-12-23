@@ -1,0 +1,246 @@
+/* Yapbuster web UI. Plain CSS, no frameworks. Built to be read
+   by eyes and screen readers alike: real text, big targets,
+   strong focus outlines, nothing carried by color alone. */
+
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #444444;
+  --border: #767676;
+  --card-border: #8e8e93;
+  --accent: #004da6;
+  --accent-text: #ffffff;
+  --error: #a40000;
+  --focus: #005fcc;
+  --header-bg: #f2f2f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121212;
+    --text: #f0f0f0;
+    --muted: #c9c9c9;
+    --border: #9a9a9a;
+    --card-border: #636366;
+    --accent: #6db3ff;
+    --accent-text: #0b1c30;
+    --error: #ff9d94;
+    --focus: #ffb340;
+    --header-bg: #1e1e1e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem; /* 17px at default settings, never below 16px */
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem; top: -4rem;
+  z-index: 10;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+}
+.skip-link:focus { top: 0; }
+
+.site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+}
+.site-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.site-title a { color: var(--text); text-decoration: none; }
+.site-title a:hover { text-decoration: underline; }
+
+nav ul {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1rem;
+}
+nav a {
+  display: inline-block;
+  padding: 0.45rem 0.2rem;
+  min-height: 44px;
+  color: var(--accent);
+}
+nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-footer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--card-border);
+  font-size: 0.95rem;
+}
+
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0.4rem 0 0.8rem; }
+h2 { font-size: 1.3rem; margin: 1.6rem 0 0.6rem; }
+h3 { font-size: 1.12rem; margin: 1.2rem 0 0.4rem; }
+
+a { color: var(--accent); }
+
+button, .button-link {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.45rem;
+  background: var(--bg);
+  color: var(--accent);
+  cursor: pointer;
+}
+button:hover, .button-link:hover { text-decoration: underline; }
+button.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+button.quiet {
+  border-color: var(--border);
+  color: var(--text);
+}
+button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+input[type="text"], input[type="password"], input[type="search"] {
+  font: inherit;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--bg);
+  color: var(--text);
+}
+label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.field { margin-bottom: 1rem; }
+.hint { color: var(--muted); font-size: 0.95rem; margin-top: 0.3rem; }
+
+ul.cards { list-style: none; margin: 0; padding: 0; }
+ul.cards > li {
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.7rem;
+}
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain > li { padding: 0.35rem 0; }
+
+.item-title { font-weight: 650; }
+.item-meta { color: var(--muted); }
+.item-actions { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.error {
+  border: 2px solid var(--error);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+}
+.note {
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+}
+
+section.season {
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.9rem;
+}
+section.season h3 { margin-top: 0; }
+
+.episodes { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.episodes li { border-top: 1px solid var(--card-border); }
+.episodes label {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-weight: 400;
+  min-height: 44px;
+  padding: 0.4rem 0.2rem;
+  margin: 0;
+  cursor: pointer;
+}
+.episodes input[type="checkbox"] {
+  width: 1.5rem; height: 1.5rem;
+  flex: none;
+}
+.ep-meta { color: var(--muted); font-size: 0.95rem; }
+
+.progress-line { color: var(--muted); }
+.status-found { font-weight: 650; }
+
+/* Visual accessibility (1.4) */
+
+/* B1: long unbroken tokens (Stremio release names, URLs)
+   must wrap instead of forcing sideways scrolling at high
+   zoom or narrow widths (WCAG reflow). */
+ul.cards > li, section.season, .note, .status-found, .progress-line {
+  overflow-wrap: anywhere;
+}
+
+/* B3: card title links are the main way through the web UI;
+   give them the same 44px target as the buttons. */
+ul.cards > li > a.item-title {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* B2: in Windows forced-colors mode the filled background
+   that marks a pressed toggle is stripped away, so give the
+   pressed state a border and underline that survive. */
+@media (forced-colors: active) {
+  button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+    text-decoration: underline;
+  }
+}
